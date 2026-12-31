@@ -1,0 +1,18 @@
+name: Pack Qualcomm A720
+on:
+  workflow_dispatch:
+  push:
+    paths: [blobs/**, pack.sh]
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y patchelf zip
+      - run: ./pack.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcom-a720
+          path: out/qcom-a720.zip
