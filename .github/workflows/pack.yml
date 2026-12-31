@@ -2,7 +2,7 @@ name: Pack Qualcomm A720
 on:
   workflow_dispatch:
   push:
-    paths: [blobs/**, pack.sh]
+    paths: [blobs/**, bash pack.sh]
 permissions:
   contents: read
 jobs:
